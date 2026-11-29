@@ -333,18 +333,16 @@ def rise_onset_fit(ct, cl, cv, bins, e):
                  + m * a1 * a1 + 2 * a1 * b1 * st[k]
                  + b1 * b1 * stt[k])
         tot = sse_pre + s_log
-        model = 0  # 0 = log-linear, 1 = value-linear
         a2, b2 = lsq(st[k], stt[k], sv[k], stv[k], m)
         if a2 is not None and b2:
             s_val = val_sse(k, a2, b2)
             if s_val is not None and sse_pre + s_val < tot:
                 tot = sse_pre + s_val
-                model = 1
         if best is None or tot < best[0]:
-            best = (tot, tb, k, pre, model)
+            best = (tot, tb, k, pre)
     if best is None:
         return None
-    _, tb, k, pre, model = best
+    _, tb, k, pre = best
     # Pre-rise band from the first quarter of the series.
     early = [cl[i] for i in range(n) if ct[i] <= ct[0] + 0.25 * span]
     early_vals = sorted(early) if early else sorted(cl[:k])
